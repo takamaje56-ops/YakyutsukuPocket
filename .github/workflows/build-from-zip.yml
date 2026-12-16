@@ -33,7 +33,7 @@ jobs:
         shell: bash
         run: |
           echo "Searching extracted ZIP for Gradle Android project..."
-          SETTINGS_FILE="$(find extracted -type f \\( -name settings.gradle -o -name settings.gradle.kts \\) -print -quit)"
+          SETTINGS_FILE="$(find extracted -type f | grep -E '/settings[.]gradle([.]kts)?$' | head -1)"
           if [ -z "$SETTINGS_FILE" ]; then
             echo "::error::settings.gradle or settings.gradle.kts was not found inside the ZIP."
             echo "Extracted files (first 100):"
@@ -66,8 +66,7 @@ jobs:
       - name: Install Android SDK 34
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \\
-            "platforms;android-34" "build-tools;34.0.0"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build APK
         run: |
