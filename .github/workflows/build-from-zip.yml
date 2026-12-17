@@ -42,6 +42,20 @@ jobs:
           echo "Inventory created:"
           wc -l project-inventory.txt
 
+      - name: Prepare HTML and manifest files for inspection
+        shell: bash
+        run: |
+          mkdir -p source-inspection
+          find extracted -type f \\( \
+            -name 'index.html' -o \
+            -name 'index_20261211_latest_candidate.html' -o \
+            -name 'CHECKPOINT_MANIFEST.json' -o \
+            -name 'README_LARGE_UPDATE_2026-12.txt' -o \
+            -name 'README_FINAL_BUILD.txt' \
+          \\) -exec cp --parents {} source-inspection/ \\;
+          echo "Inspection files:"
+          find source-inspection -type f -printf '%P\\t%s bytes\\n' | sort
+
       - name: Locate Android project
         id: locate
         shell: bash
@@ -99,4 +113,11 @@ jobs:
         with:
           name: Project-Source-Inventory
           path: project-inventory.txt
+          if-no-files-found: error
+
+      - name: Upload HTML and manifest inspection files
+        uses: actions/upload-artifact@v4
+        with:
+          name: Project-HTML-Inspection
+          path: source-inspection/
           if-no-files-found: error
