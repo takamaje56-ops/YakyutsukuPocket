@@ -53,6 +53,11 @@ jobs:
           find extracted -type f -name 'README_FINAL_BUILD.txt' -exec cp --parents {} source-inspection/ \;
           echo "Inspection files:"
           find source-inspection -type f -print | sort
+          find extracted -type f -path '*/assets/parts/*.png' -exec cp --parents {} source-inspection/ \;
+          find extracted -type f -path '*/assets/portraits/*.png' -exec cp --parents {} source-inspection/ \;
+          find extracted -type f -path '*/SOURCE_LATEST/PNG素材仕様/*.json' -exec cp --parents {} source-inspection/ \;
+          echo "PNG and sheet config files:"
+          find source-inspection -type f -print | sort
 
       - name: Locate Android project
         id: locate
