@@ -28,6 +28,20 @@ jobs:
           mkdir -p extracted
           unzip -q "$ZIP" -d extracted
 
+      - name: Create source inventory for inspection
+        shell: bash
+        run: |
+          {
+            echo "=== ZIP FILE INVENTORY ==="
+            find extracted -type f -printf '%P\t%s bytes\n' | sort
+            echo
+            echo "=== IMPORTANT SOURCE REFERENCES ==="
+            grep -RinE '奇妙球団|クロニクル|PortraitRenderer|ExpansionDataSystem|draft_pool|fa_pool|trade_pool|players' extracted \
+              --include='*.html' --include='*.js' --include='*.json' 2>/dev/null | head -250 || true
+          } > project-inventory.txt
+          echo "Inventory created:"
+          wc -l project-inventory.txt
+
       - name: Locate Android project
         id: locate
         shell: bash
@@ -78,4 +92,11 @@ jobs:
         with:
           name: ProYakyuOwners-APK
           path: ${{ steps.locate.outputs.project_dir }}/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Upload source inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: Project-Source-Inventory
+          path: project-inventory.txt
           if-no-files-found: error
