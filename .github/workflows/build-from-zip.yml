@@ -52,6 +52,8 @@ jobs:
           find extracted -type f -name 'README_LARGE_UPDATE_2026-12.txt' -exec cp --parents {} source-inspection/ \;
           find extracted -type f -name 'README_FINAL_BUILD.txt' -exec cp --parents {} source-inspection/ \;
           find extracted -type f -name 'source_master.png' -exec cp --parents {} source-inspection/ \;
+          echo "=== SOURCE MASTER FILES ==="
+          find extracted -type f -iname '*source*master*' -print -exec cp --parents {} source-inspection/ \\;
           find extracted -type f -path '*/PNG素材仕様/README.txt' -exec cp --parents {} source-inspection/ \;
           echo "Inspection files:"
           find source-inspection -type f -print | sort
